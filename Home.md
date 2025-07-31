@@ -1,4 +1,4 @@
-# <!-- omit in toc -->
+# Editing Microsoft 365 Usage Reports PowerShell Module <!-- omit in toc -->
 
 - [Overview](#overview)
 - [Requirements](#requirements)
