@@ -138,7 +138,7 @@ Connect-MgGraph -TenantId $tenantId -ClientId $clientId -CertificateThumbprint $
 Connect-ExchangeOnline -Organization $tenantId -AppId $clientId -CertificateThumbprint $certificateThumbprint -ShowBanner:$false
 ```
 
-![Shell Connected](docs/images/shellConnected.png)
+![Shell Connected](images/shellConnected.png)
 
 ## Example - Generate the 30-days usage report and send it by email
 
@@ -154,7 +154,7 @@ New-M365UsageReport `
     -To 'ReportAdmin@contoso.com', 'ReportGroup@contoso.com'
 ```
 
-![Example1](docs/images/example1.png)
+![Example1](images/example1.png)
 
 ## Example - Generate usage reports for selected workloads only
 
@@ -173,7 +173,7 @@ New-M365UsageReport `
 
 The output will be similar to this:
 
-![Example1](docs/images/report_html_1.png)
+![Example1](images/report_html_1.png)
 
 ## ANNEX
 
@@ -181,7 +181,7 @@ The output will be similar to this:
 
 Go to the [Azure Active Directory admin center](https://aad.portal.azure.com/) and navigate to ***Identity > Applications > App registrations***. Then, click on **New Registration**.
 
-![azapp01](docs/images/azApp01.png)
+![azapp01](images/azApp01.png)
 
 - In the **Name**, type in ***Microsoft 365 Usage Reports*** (or any name you prefer).
 
@@ -191,21 +191,21 @@ Go to the [Azure Active Directory admin center](https://aad.portal.azure.com/) a
 
 - Click on **Register**.
 
-![azapp02](docs/images/azApp02.png)
+![azapp02](images/azApp02.png)
 
 After the App has been registered, copy the **Application (client) ID** and **Directory (tenant) ID**.
 
-![azApp09](docs/images/azApp09.png)
+![azApp09](images/azApp09.png)
 
 #### Adding the Required Microsoft Graph API Permissions
 
 Go to **API Permissions** and click on the **Add a Permission** button.
 
-![azapp03](docs/images/azApp03.png)
+![azapp03](images/azApp03.png)
 
 In the **Request API Permission**, select **Microsoft Graph API**.
 
-![azapp04](docs/images/azApp04.png)
+![azapp04](images/azApp04.png)
 
 In **What type of permissions does your application require?** click on **Application**. From the list of permissions, search for and enable the following permissions.
 
@@ -215,7 +215,7 @@ In **What type of permissions does your application require?** click on **Applic
 
 Once you're done selecting the permissions, click on the **Add permissions** button.
 
-![azapp05](docs/images/azApp05.png)
+![azapp05](images/azApp05.png)
 
 #### Adding the Required Exchange Online API Permissions
 
@@ -223,15 +223,15 @@ Click **Add a permission**
 Under the **Request API permisions**, click **APIs my organization uses**.
 Search ***office 36 exchange online*** and click on the result.
 
-![Search office 36 exchange online](docs/images/azApp12.png)
+![Search office 36 exchange online](images/azApp12.png)
 
 Search and enable the `Exchange.ManageAsApp` permission and click **Add permissions**.
 
-![Add Exchange.ManageAsApp](docs/images/azApp13.png)
+![Add Exchange.ManageAsApp](images/azApp13.png)
 
 Now, remove the `User.Read` permission as it is not needed.
 
-![Remove User.Read](docs/images/azApp14.png)
+![Remove User.Read](images/azApp14.png)
 
 #### Creating and Uploading a Self-Signed Certificate
 
@@ -259,11 +259,11 @@ $selfSignedCertificate = New-SelfSignedCertificate @certSplat
 Export-Certificate -Cert $selfSignedCertificate -FilePath "$($name).cer"
 ```
 
-![New Cert](docs/images/new_cert.png)
+![New Cert](images/new_cert.png)
 
 After running the code, you can see the new certificate is in the personal certificate store.
 
-![image-20210118230431617](docs/images/image022.png)<br>
+![image-20210118230431617](images/image022.png)<br>
 The new self-signed certificate in the personal certificate store
 
 > NOTE: If you plan to deploy the script to another machine, make sure to **export the PFX certificate** to file using the [PowerShell Export-PfxCertificate cmdlet](https://learn.microsoft.com/en-us/powershell/module/pki/export-pfxcertificate) or [MMC](https://knowledge.digicert.com/nl/nl/quovadis/ssl-certificates/ssl-general-topics/exporting-a-_pfx-using-mmc) and import it to another machine.
@@ -275,11 +275,11 @@ Now that you have the certificate file (.cer), the next step is to upload the ce
 3. Locate the certificate file and click **Open**.
 4. Click **Add**.
 
-![click upload certificate](docs/images/image024.png)<br>Uploading a certificate
+![click upload certificate](images/image024.png)<br>Uploading a certificate
 
 You should now see the certificate was uploaded. Copy the **Thumbprint** value.
 
-![new certificate uploaded](docs/images/image025.png)<br>The certificate is uploaded
+![new certificate uploaded](images/image025.png)<br>The certificate is uploaded
 
 #### Granting Admin Consent
 
@@ -287,15 +287,15 @@ You should now see the certificate was uploaded. Copy the **Thumbprint** value.
 
 You should see that the new API permissions are added, but the status if ***Not granted for [tenant]***. To finish granting the permissions, click on the **Grant admin consent for [tenant]** button.
 
-![Grant Admin Consent](docs/images/azApp06.png)
+![Grant Admin Consent](images/azApp06.png)
 
 When asked to confirm, click on **Yes**.
 
-![Confirm Grant](docs/images/azApp07.png)
+![Confirm Grant](images/azApp07.png)
 
 The API permissions status should change to **Granted for [tenant]**
 
-![Consent granted](docs/images/azApp08.png)
+![Consent granted](images/azApp08.png)
 
 Now you should have the following details available:
 
@@ -310,27 +310,27 @@ This module also connects to the Exchange Online PowerShell to generate Exchange
 Under the **Identity**, go to **Roles & admin**.
 Search for the `Exchange Administrator` role and click the result.
 
-![Open Exchange Admin Role](docs/images/azApp15.png)
+![Open Exchange Admin Role](images/azApp15.png)
 
 Click **Add assignments**
 
-![Click Add assignments](docs/images/azApp16.png)
+![Click Add assignments](images/azApp16.png)
 
 Click the **No members selected** link.
 
-![Click No members selected](docs/images/azApp17.png)
+![Click No members selected](images/azApp17.png)
 
 Search your app's name, click it on the list, and click **Select**.
 
-![Search your app's name](docs/images/azApp18.png)
+![Search your app's name](images/azApp18.png)
 
 Click **Next**.
 
-![Click Next](docs/images/azApp19.png)
+![Click Next](images/azApp19.png)
 
 Select **Active**, enable **Permanently assigned**, type the justification text, and click **Assign**.
 
-![Click Assign](docs/images/azApp20.png)
+![Click Assign](images/azApp20.png)
 
 ### Sample Report
 
@@ -338,7 +338,7 @@ Select **Active**, enable **Permanently assigned**, type the justification text,
 
 Below is an example of the HTML usage report sent as an email.
 
-![Email Report](docs/images/report_email.png)
+![Email Report](images/report_email.png)
 
 #### HTML File
 
@@ -348,4 +348,4 @@ The HTML file report is saved at `"$env:TEMP\M365UsageReport\<org-domain>\Micros
 
 The raw data CSV files are also found at `"$env:TEMP\M365UsageReport\<org-domain>"`.
 
-![Output Files](docs/images/output_files.png)
+![Output Files](images/output_files.png)
