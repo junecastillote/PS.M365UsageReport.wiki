@@ -1,4 +1,25 @@
-# Microsoft 365 Usage Reports PowerShell Module
+# Microsoft 365 Usage Reports PowerShell Module <!-- omit in toc -->
+
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [How to Get the Script](#how-to-get-the-script)
+- [The New-M365UsageReport Command](#the-new-m365usagereport-command)
+  - [Syntax](#syntax)
+  - [Parameters](#parameters)
+- [Prerequisite Connection](#prerequisite-connection)
+- [Example - Generate the 30-days usage report and send it by email](#example---generate-the-30-days-usage-report-and-send-it-by-email)
+- [Example - Generate usage reports for selected workloads only](#example---generate-usage-reports-for-selected-workloads-only)
+- [ANNEX](#annex)
+  - [Register a New Azure AD App](#register-a-new-azure-ad-app)
+    - [Adding the Required Microsoft Graph API Permissions](#adding-the-required-microsoft-graph-api-permissions)
+    - [Adding the Required Exchange Online API Permissions](#adding-the-required-exchange-online-api-permissions)
+    - [Creating and Uploading a Self-Signed Certificate](#creating-and-uploading-a-self-signed-certificate)
+    - [Granting Admin Consent](#granting-admin-consent)
+    - [Assigning the Exchange Administrator Role](#assigning-the-exchange-administrator-role)
+  - [Sample Report](#sample-report)
+    - [Email](#email)
+    - [HTML File](#html-file)
+    - [Raw Data CSV Files](#raw-data-csv-files)
 
 ## Overview
 
