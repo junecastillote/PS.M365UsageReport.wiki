@@ -1,4 +1,4 @@
-# Editing Microsoft 365 Usage Reports PowerShell Module <!-- omit in toc -->
+# Microsoft 365 Usage Reports PowerShell Module (PS.M365UsageReport)<!-- omit in toc -->
 
 - [Overview](#overview)
 - [Requirements](#requirements)
@@ -95,6 +95,12 @@ The reports that can be exported using this script are:
 ## How to Get the Script
 
 [*Clone*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report.git) or [*download*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report/archive/refs/heads/main.zip) the script from the [*repository*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report). After downloading, extract the files to your preferred location.
+
+You can also install the module from [PSGallery](https://www.powershellgallery.com/packages/PS.M365UsageReport).
+
+```PowerShell
+Install-Module PS.M365UsageReport
+```
 
 ## The New-M365UsageReport Command
 
