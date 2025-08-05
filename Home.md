@@ -73,6 +73,10 @@ The reports that can be exported using this script are:
 
 ## Requirements
 
+- Windows PowerShell or PowerShell 7+.
+- The [*ExchangeOnlineManagement PowerShell Module*](https://www.powershellgallery.com/packages/ExchangeOnlineManagement/)
+- The [Microsoft Graph PowerShell Module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0)
+
 - A registered Azure AD (OAuth) App with the following settings:
 
   > Annex: [*Register a New Azure AD App*](#register-a-new-azure-ad-app)
@@ -87,10 +91,8 @@ The reports that can be exported using this script are:
     - **Permission Type**: *Application*
     - **Permission(s)**:
       - `Exchange.ManageAsApp` - Exchange Online app-only access.
-- Windows PowerShell or PowerShell 7+.
+
 - A new or existing Exchange Online mailbox to use as the report email sender. This can be a shared mailbox without a license.
-- The [*ExchangeOnlineManagement PowerShell Module*](https://www.powershellgallery.com/packages/ExchangeOnlineManagement/)
-- The [Microsoft Graph PowerShell Module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0)
 
 ## How to Get the Script
 
