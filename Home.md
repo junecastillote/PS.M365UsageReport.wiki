@@ -2,7 +2,9 @@
 
 - [Overview](#overview)
 - [Requirements](#requirements)
-- [How to Get the Script](#how-to-get-the-script)
+  - [For Automation and Unattended Jobs](#for-automation-and-unattended-jobs)
+  - [For Manual and Interactive Use](#for-manual-and-interactive-use)
+- [How to Get the Module](#how-to-get-the-module)
 - [The New-M365UsageReport Command](#the-new-m365usagereport-command)
   - [Syntax](#syntax)
   - [Parameters](#parameters)
@@ -77,6 +79,8 @@ The reports that can be exported using this script are:
 - The [*ExchangeOnlineManagement PowerShell Module*](https://www.powershellgallery.com/packages/ExchangeOnlineManagement/)
 - The [Microsoft Graph PowerShell Module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0)
 
+### For Automation and Unattended Jobs
+
 - A registered Azure AD (OAuth) App with the following settings:
 
   > Annex: [*Register a New Azure AD App*](#register-a-new-azure-ad-app)
@@ -94,7 +98,12 @@ The reports that can be exported using this script are:
 
 - A new or existing Exchange Online mailbox to use as the report email sender. This can be a shared mailbox without a license.
 
-## How to Get the Script
+### For Manual and Interactive Use
+
+- The logged in user must be an Exchange administrator.
+- The logged in user must be have Entra access to read the directory, reports, and has a valid Exchange Online mailbox if sending the report by email.
+
+## How to Get the Module
 
 [*Clone*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report.git) or [*download*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report/archive/refs/heads/main.zip) the script from the [*repository*](https://github.com/junecastillote/PS-Microsoft-365-Usage-Report). After downloading, extract the files to your preferred location.
 
