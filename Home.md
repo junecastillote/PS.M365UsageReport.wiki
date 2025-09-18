@@ -275,12 +275,12 @@ Now, remove the `User.Read` permission as it is not needed.
 
 > *Note: You can use either a Certificate or a Client Secret for API authentication. This example shows you only how to create a certificate.*
 
-Copy the code below and run it in PowerShell. The script will create a new self-signed certificate in the personal certificate store with a validity of five (5) years. Then, exports the DER-encoded `M36UsageReport.cer` file to the current working directory.
+Copy the code below and run it in PowerShell. The script will create a new self-signed certificate in the personal certificate store with a validity of five (5) years. Then, exports the DER-encoded `M365UsageReport.cer` file to the current working directory.
 
 ```PowerShell
 # Create a self-sign certificate in the personal certificate store with 5-year validity.
 
-$name = 'M36UsageReport'
+$name = 'M365UsageReport'
 
 $certSplat = @{
   Subject = "CN=$($name)"
